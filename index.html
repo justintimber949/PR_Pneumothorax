@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomi Paru & Pneumotoraks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-red: #ef4444;
+    --accent-amber: #f59e0b;
+    --accent-green: #10b981;
+    --accent-purple: #8b5cf6;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-bright: #f8fafc;
+  }
+
+  body {
+    background: #060912;
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+    border-bottom: 3px solid var(--accent-blue);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(59,130,246,0.04) 60px, rgba(59,130,246,0.04) 61px);
+    pointer-events: none;
+  }
+  .header-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 2px;
+  }
+  .header-title span { color: var(--accent-cyan); }
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-top: 4px;
+  }
+  .header-badge {
+    background: var(--accent-blue);
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 30px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: var(--surface2);
+  }
+  .card-body { padding: 18px; }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-blue   { background:rgba(59,130,246,0.2);  color:#93c5fd; border:1px solid rgba(59,130,246,0.4); }
+  .badge-red    { background:rgba(239,68,68,0.2);   color:#fca5a5; border:1px solid rgba(239,68,68,0.4); }
+  .badge-green  { background:rgba(16,185,129,0.2);  color:#6ee7b7; border:1px solid rgba(16,185,129,0.4); }
+  .badge-amber  { background:rgba(245,158,11,0.2);  color:#fcd34d; border:1px solid rgba(245,158,11,0.4); }
+  .badge-purple { background:rgba(139,92,246,0.2);  color:#c4b5fd; border:1px solid rgba(139,92,246,0.4); }
+  .badge-cyan   { background:rgba(6,182,212,0.2);   color:#67e8f9; border:1px solid rgba(6,182,212,0.4); }
+  .badge-pink   { background:rgba(244,114,182,0.2); color:#fbcfe8; border:1px solid rgba(244,114,182,0.4); }
+
+  .lung-diagram-row {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: start;
+  }
+  .lung-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 24px 24px;
+    gap: 12px;
+  }
+  .lung-label-main {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 20px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .label-kanan { background:rgba(59,130,246,0.2); color:#93c5fd; border:1px solid #3b82f6; }
+  .label-kiri  { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid #ef4444; }
+  .vdivider    { background:var(--border); align-self:stretch; }
+
+  .lobus-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .lobus-table th {
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 10px;
+    text-align: left;
+    border: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .lobus-table td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .lobus-table tr:nth-child(even) td { background:rgba(255,255,255,0.02); }
+  .lobus-table tr:hover td { background:rgba(59,130,246,0.06); }
+
+  .lobus-name {
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    writing-mode: vertical-rl;
+    text-align: center;
+  }
+
+  .info-box {
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .info-box.blue   { background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.3); }
+  .info-box.red    { background:rgba(239,68,68,0.08);  border:1px solid rgba(239,68,68,0.3); }
+  .info-box.amber  { background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); }
+  .info-box.green  { background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); }
+
+  .item-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .item-row:last-child { margin-bottom: 0; }
+  .arrow { color:var(--accent-cyan); font-family:'IBM Plex Mono',monospace; flex-shrink:0; margin-top:1px; }
+  .ik { font-weight:600; color:var(--text-bright); }
+  .iv { color:var(--text-dim); }
+
+  .pneumo-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  .pneumo-card {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:14px;
+  }
+  .pneumo-card-title {
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:10px;
+    padding-bottom:7px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    letter-spacing:0.5px;
+  }
+
+  .tension-alert {
+    background:rgba(239,68,68,0.12);
+    border:1px solid rgba(239,68,68,0.5);
+    border-radius:5px;
+    padding:8px 12px;
+    font-size:12px;
+    color:#fca5a5;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+
+  .diagram-row {
+    display:flex;
+    gap:24px;
+    align-items:flex-start;
+  }
+  .diagram-legend {
+    min-width:230px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .legend-title {
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--accent-amber);
+    margin-bottom:2px;
+  }
+  .legend-row {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+  }
+  .legend-box { width:14px; height:12px; border-radius:2px; flex-shrink:0; }
+
+  .kaitan-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .kaitan-card {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:14px;
+  }
+  .kaitan-title {
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--accent-amber);
+    margin-bottom:8px;
+    padding-bottom:6px;
+    border-bottom:1px solid rgba(245,158,11,0.25);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  .two-col   { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+  h3 {
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:8px;
+  }
+
+  .seg-lbl {
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:600;
+  }
+
+  .footnote {
+    font-size:11.5px;
+    color:var(--text-dim);
+    font-style:italic;
+    padding:7px 12px;
+    border-radius:4px;
+    background:rgba(255,255,255,0.03);
+    border-left:3px solid var(--accent-amber);
+    margin-top:10px;
+    line-height:1.6;
+  }
+
+  .footer {
+    background:#050810;
+    border-top:1px solid var(--border);
+    padding:10px 40px;
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-title">ANATOMI <span>PARU</span> &amp; PNEUMOTORAKS</div>
+    <div class="header-sub">Lobus · Segmen Bronkopulmoner · Klasifikasi &amp; Tatalaksana Pneumotoraks · Kondisi Terkait</div>
+  </div>
+  <div class="header-badge">Stase Paru · IGD</div>
+</div>
+
+<div class="wrapper">
+
+  <!-- ===== 1. DIAGRAM PARU ===== -->
+  <div class="card">
+    <div class="card-header" style="color:var(--accent-cyan);">
+      <span class="dot" style="background:var(--accent-cyan)"></span>
+      DIAGRAM ANATOMI — LOBUS &amp; SEGMEN BRONKOPULMONER
+      <span class="badge badge-blue" style="margin-left:auto;">KANAN: 3 Lobus · 10 Segmen</span>
+      <span class="badge badge-red" style="margin-left:6px;">KIRI: 2 Lobus · 8–10 Segmen</span>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="lung-diagram-row">
+
+        <!-- KANAN -->
+        <div class="lung-side">
+          <div class="lung-label-main label-kanan">🫁 PARU KANAN — 3 Lobus, 10 Segmen</div>
+          <svg width="460" height="400" viewBox="0 0 460 400" style="overflow:visible;">
+            <defs>
+              <marker id="a1" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
+                <path d="M0,0 L5,2.5 L0,5Z" fill="#94a3b8"/>
+              </marker>
+            </defs>
+
+            <!-- Superior -->
+            <path d="M 165,16 Q 130,8 98,30 Q 72,52 75,96 Q 77,128 105,138 Q 138,148 165,132 Q 190,118 192,84 Q 193,46 165,16Z"
+                  fill="#1a3050" stroke="#3b82f6" stroke-width="2" opacity="0.9"/>
+            <!-- Medius -->
+            <path d="M 105,138 Q 138,148 165,132 Q 190,118 192,148 Q 194,176 172,186 Q 148,194 118,186 Q 94,175 93,158 Q 92,144 105,138Z"
+                  fill="#0f2540" stroke="#06b6d4" stroke-width="2" opacity="0.9"/>
+            <!-- Inferior -->
+            <path d="M 93,158 Q 94,175 118,186 Q 148,194 172,186 Q 194,176 196,210 Q 202,260 190,302 Q 172,344 142,358 Q 110,366 86,340 Q 66,316 64,274 Q 60,228 68,192 Q 77,170 93,158Z"
+                  fill="#0a1e38" stroke="#1d4ed8" stroke-width="2" opacity="0.9"/>
+
+            <!-- Fissure Horizontal -->
+            <path d="M 75,104 Q 132,126 192,122" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="7,4"/>
+            <!-- Fissure Oblique -->
+            <path d="M 78,162 Q 138,178 196,180" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="7,4"/>
+
+            <!-- Segment labels -->
+            <text x="135" y="60"  class="seg-lbl" font-size="11.5" fill="#bfdbfe" text-anchor="middle">S1 Apikal</text>
+            <text x="135" y="78"  class="seg-lbl" font-size="11.5" fill="#bfdbfe" text-anchor="middle">S2 Posterior</text>
+            <text x="135" y="96"  class="seg-lbl" font-size="11.5" fill="#bfdbfe" text-anchor="middle">S3 Anterior</text>
+            <text x="143" y="158" class="seg-lbl" font-size="11.5" fill="#67e8f9" text-anchor="middle">S4 Lateral</text>
+            <text x="143" y="176" class="seg-lbl" font-size="11.5" fill="#67e8f9" text-anchor="middle">S5 Medial</text>
+            <text x="133" y="222" class="seg-lbl" font-size="11"   fill="#93c5fd" text-anchor="middle">S6 Superior</text>
+            <text x="133" y="242" class="seg-lbl" font-size="11"   fill="#93c5fd" text-anchor="middle">S7 Mediobasal</text>
+            <text x="133" y="262" class="seg-lbl" font-size="11"   fill="#93c5fd" text-anchor="middle">S8 Anterobasal</text>
+            <text x="133" y="282" class="seg-lbl" font-size="11"   fill="#93c5fd" text-anchor="middle">S9 Laterobasal</text>
+            <text x="133" y="302" class="seg-lbl" font-size="11"   fill="#93c5fd" text-anchor="middle">S10 Posterobasal</text>
+
+            <!-- Callout boxes RIGHT side -->
+            <rect x="260" y="38" width="88" height="24" rx="3" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+            <text x="304" y="54" font-size="12.5" fill="#93c5fd" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">SUPERIOR</text>
+            <line x1="260" y1="50" x2="192" y2="78" stroke="#3b82f6" stroke-width="0.9" stroke-dasharray="5,3"/>
+
+            <rect x="260" y="162" width="88" height="24" rx="3" fill="#0f2d4f" stroke="#06b6d4" stroke-width="1"/>
+            <text x="304" y="178" font-size="12.5" fill="#67e8f9" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">MEDIUS</text>
+            <line x1="260" y1="174" x2="194" y2="166" stroke="#06b6d4" stroke-width="0.9" stroke-dasharray="5,3"/>
+
+            <rect x="260" y="278" width="88" height="24" rx="3" fill="#102040" stroke="#1d4ed8" stroke-width="1"/>
+            <text x="304" y="294" font-size="12.5" fill="#bfdbfe" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">INFERIOR</text>
+            <line x1="260" y1="290" x2="196" y2="260" stroke="#1d4ed8" stroke-width="0.9" stroke-dasharray="5,3"/>
+
+            <!-- Fissure labels -->
+            <text x="360" y="120" font-size="11" fill="#fcd34d" font-family="IBM Plex Mono,monospace" font-weight="600">← Fissura Horizontal</text>
+            <text x="360" y="178" font-size="11" fill="#fcd34d" font-family="IBM Plex Mono,monospace" font-weight="600">← Fissura Oblique</text>
+          </svg>
+        </div>
+
+        <div class="vdivider"></div>
+
+        <!-- KIRI -->
+        <div class="lung-side">
+          <div class="lung-label-main label-kiri">🫁 PARU KIRI — 2 Lobus, 8–10 Segmen</div>
+          <svg width="460" height="400" viewBox="0 0 460 400" style="overflow:visible;">
+
+            <!-- Superior -->
+            <path d="M 260,16 Q 295,8 330,30 Q 358,52 355,100 Q 352,135 322,145 Q 290,154 265,138 Q 240,120 240,84 Q 240,46 260,16Z"
+                  fill="#3a1515" stroke="#ef4444" stroke-width="2" opacity="0.9"/>
+            <!-- Lingula sub-region -->
+            <path d="M 265,112 Q 290,120 320,116 Q 342,110 350,130 Q 352,148 332,157 Q 306,164 278,158 Q 258,150 256,136 Q 254,120 265,112Z"
+                  fill="#4a1222" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5,2.5" opacity="0.85"/>
+            <!-- Inferior -->
+            <path d="M 256,136 Q 258,150 278,158 Q 306,164 332,157 Q 352,148 354,180 Q 360,232 348,278 Q 332,320 304,338 Q 274,350 252,326 Q 234,304 232,264 Q 228,218 234,180 Q 241,156 256,136Z"
+                  fill="#2a0e0e" stroke="#b91c1c" stroke-width="2" opacity="0.9"/>
+
+            <!-- Fissure Oblique -->
+            <path d="M 254,140 Q 302,152 354,162" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="7,4"/>
+
+            <!-- Labels -->
+            <text x="296" y="55"  class="seg-lbl" font-size="11.5" fill="#fca5a5" text-anchor="middle">S1+2 Apikoposterior</text>
+            <text x="296" y="72"  class="seg-lbl" font-size="10.5" fill="#fca5a5" text-anchor="middle" font-style="italic">(S1 + S2 fused)</text>
+            <text x="296" y="92"  class="seg-lbl" font-size="11.5" fill="#fca5a5" text-anchor="middle">S3 Anterior</text>
+            <text x="296" y="130" class="seg-lbl" font-size="11"   fill="#fbcfe8" text-anchor="middle">S4 Superior Lingula</text>
+            <text x="296" y="147" class="seg-lbl" font-size="11"   fill="#fbcfe8" text-anchor="middle">S5 Inferior Lingula</text>
+            <text x="296" y="193" class="seg-lbl" font-size="11"   fill="#fca5a5" text-anchor="middle">S6 Superior</text>
+            <text x="296" y="213" class="seg-lbl" font-size="11"   fill="#fca5a5" text-anchor="middle">S7 Mediobasal (sering absen)</text>
+            <text x="296" y="233" class="seg-lbl" font-size="11"   fill="#fca5a5" text-anchor="middle">S8 Anterobasal</text>
+            <text x="296" y="253" class="seg-lbl" font-size="11"   fill="#fca5a5" text-anchor="middle">S9 Laterobasal</text>
+            <text x="296" y="273" class="seg-lbl" font-size="11"   fill="#fca5a5" text-anchor="middle">S10 Posterobasal</text>
+
+            <!-- Callout boxes LEFT side -->
+            <rect x="100" y="38" width="88" height="24" rx="3" fill="#3b1515" stroke="#ef4444" stroke-width="1"/>
+            <text x="144" y="54" font-size="12.5" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">SUPERIOR</text>
+            <line x1="188" y1="50" x2="240" y2="80" stroke="#ef4444" stroke-width="0.9" stroke-dasharray="5,3"/>
+
+            <rect x="100" y="120" width="88" height="24" rx="3" fill="#4a1222" stroke="#f472b6" stroke-width="1"/>
+            <text x="144" y="136" font-size="12.5" fill="#fbcfe8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">LINGULA</text>
+            <line x1="188" y1="132" x2="254" y2="132" stroke="#f472b6" stroke-width="0.9" stroke-dasharray="5,3"/>
+
+            <rect x="100" y="278" width="88" height="24" rx="3" fill="#2a0e0e" stroke="#b91c1c" stroke-width="1"/>
+            <text x="144" y="294" font-size="12.5" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">INFERIOR</text>
+            <line x1="188" y1="290" x2="234" y2="252" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="5,3"/>
+
+            <text x="100" y="160" font-size="11" fill="#fcd34d" font-family="IBM Plex Mono,monospace" font-weight="600">Fissura Oblique →</text>
+
+            <!-- Lingula annotation -->
+            <text x="400" y="126" font-size="10.5" fill="#f9a8d4" font-family="IBM Plex Mono,monospace" text-anchor="middle">Lingula</text>
+            <text x="400" y="140" font-size="10.5" fill="#f9a8d4" font-family="IBM Plex Mono,monospace" text-anchor="middle">≈ analog</text>
+            <text x="400" y="154" font-size="10.5" fill="#f9a8d4" font-family="IBM Plex Mono,monospace" text-anchor="middle">lobus medius</text>
+            <line x1="382" y1="140" x2="352" y2="136" stroke="#f472b6" stroke-width="0.9" stroke-dasharray="4,2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. TABEL SEGMEN ===== -->
+  <div class="card">
+    <div class="card-header" style="color:var(--accent-blue);">
+      <span class="dot" style="background:var(--accent-blue)"></span>
+      TABEL SEGMEN BRONKOPULMONER LENGKAP
+    </div>
+    <div class="card-body">
+      <div class="two-col">
+
+        <div>
+          <h3 style="color:#93c5fd;">🫁 Paru Kanan</h3>
+          <table class="lobus-table">
+            <thead>
+              <tr><th colspan="3" style="background:#1e3a5f;color:#93c5fd;text-align:center;font-size:12px;">PARU KANAN — 3 Lobus, 10 Segmen</th></tr>
+              <tr><th style="width:90px;">Lobus</th><th style="width:55px;">No.</th><th>Nama Segmen</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3" style="background:rgba(59,130,246,0.1);"><span class="lobus-name" style="color:#93c5fd;">SUPERIOR</span></td>
+                <td><span class="badge badge-blue">S1</span></td><td>Apikal (Apical)</td>
+              </tr>
+              <tr><td><span class="badge badge-blue">S2</span></td><td>Posterior</td></tr>
+              <tr><td><span class="badge badge-blue">S3</span></td><td>Anterior</td></tr>
+              <tr>
+                <td rowspan="2" style="background:rgba(6,182,212,0.1);"><span class="lobus-name" style="color:#67e8f9;">MEDIUS</span></td>
+                <td><span class="badge badge-cyan">S4</span></td><td>Lateral</td>
+              </tr>
+              <tr><td><span class="badge badge-cyan">S5</span></td><td>Medial</td></tr>
+              <tr>
+                <td rowspan="5" style="background:rgba(29,78,216,0.1);"><span class="lobus-name" style="color:#bfdbfe;">INFERIOR</span></td>
+                <td><span class="badge badge-purple">S6</span></td><td>Superior (Apikal inferior)</td>
+              </tr>
+              <tr><td><span class="badge badge-purple">S7</span></td><td>Mediobasal (Kardiobasal)</td></tr>
+              <tr><td><span class="badge badge-purple">S8</span></td><td>Anterobasal</td></tr>
+              <tr><td><span class="badge badge-purple">S9</span></td><td>Laterobasal</td></tr>
+              <tr><td><span class="badge badge-purple">S10</span></td><td>Posterobasal</td></tr>
+            </tbody>
+          </table>
+          <div class="info-box blue" style="margin-top:10px;font-size:12.5px;">
+            <strong>Fissura Kanan:</strong><br>
+            • <strong>Fissura Horizontal (Minor)</strong> — memisahkan lobus superior &amp; medius<br>
+            • <strong>Fissura Oblique (Mayor)</strong> — memisahkan lobus medius &amp; inferior
+          </div>
+        </div>
+
+        <div>
+          <h3 style="color:#fca5a5;">🫁 Paru Kiri</h3>
+          <table class="lobus-table">
+            <thead>
+              <tr><th colspan="3" style="background:#3b1515;color:#fca5a5;text-align:center;font-size:12px;">PARU KIRI — 2 Lobus, 8–10 Segmen</th></tr>
+              <tr><th style="width:120px;">Lobus</th><th style="width:60px;">No.</th><th>Nama Segmen</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="5" style="background:rgba(239,68,68,0.08);">
+                  <span class="lobus-name" style="color:#fca5a5;">SUPERIOR<br><span style="font-size:9px;font-weight:400;color:var(--text-dim);">(+Lingula)</span></span>
+                </td>
+                <td><span class="badge badge-red">S1+2</span></td>
+                <td>Apikoposterior <em style="color:var(--text-dim);font-size:11px;">(S1 &amp; S2 fused)</em></td>
+              </tr>
+              <tr><td><span class="badge badge-red">S3</span></td><td>Anterior</td></tr>
+              <tr style="background:rgba(244,114,182,0.06);">
+                <td><span class="badge badge-pink">S4</span></td><td style="color:#fbcfe8;">Superior Lingula</td>
+              </tr>
+              <tr style="background:rgba(244,114,182,0.06);">
+                <td><span class="badge badge-pink">S5</span></td><td style="color:#fbcfe8;">Inferior Lingula</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="font-size:11.5px;color:var(--text-dim);font-style:italic;">Lingula = proyeksi inferior lobus sup kiri; analog lobus medius kanan</td>
+              </tr>
+              <tr>
+                <td rowspan="5" style="background:rgba(185,28,28,0.08);"><span class="lobus-name" style="color:#fca5a5;">INFERIOR</span></td>
+                <td><span class="badge badge-amber">S6</span></td><td>Superior (Apikal inferior)</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-amber">S7</span></td>
+                <td>Mediobasal <em style="color:var(--text-dim);font-size:11px;">(sering absen / fused ke S8)</em></td>
+              </tr>
+              <tr><td><span class="badge badge-amber">S8</span></td><td>Anterobasal</td></tr>
+              <tr><td><span class="badge badge-amber">S9</span></td><td>Laterobasal</td></tr>
+              <tr><td><span class="badge badge-amber">S10</span></td><td>Posterobasal</td></tr>
+            </tbody>
+          </table>
+          <div class="info-box amber" style="margin-top:10px;font-size:12.5px;">
+            <strong>⚠️ Kenapa 8–10 segmen?</strong><br>
+            • <strong>S1+S2</strong> hampir selalu fusi → dihitung 1 segmen (S1+2)<br>
+            • <strong>S7 (mediobasal)</strong> sering absen atau bergabung dengan S8 → tergantung individu &amp; referensi<br>
+            • Terminologia Anatomica modern: <strong>8 segmen</strong> (paling banyak dipakai klinisi)
+          </div>
+          <div class="info-box blue" style="margin-top:8px;font-size:12.5px;">
+            <strong>Fissura Kiri:</strong><br>
+            • Hanya <strong>Fissura Oblique (Mayor)</strong> — memisahkan lobus superior &amp; inferior<br>
+            • Tidak ada fissura horizontal (tidak ada lobus medius)
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. PNEUMOTORAKS ===== -->
+  <div class="card">
+    <div class="card-header" style="color:var(--accent-red);">
+      <span class="dot" style="background:var(--accent-red);box-shadow:0 0 6px #ef4444;"></span>
+      PNEUMOTORAKS — DEFINISI, JENIS &amp; KLASIFIKASI
+      <span class="badge badge-red" style="margin-left:auto;">EMERGENCY</span>
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+
+      <div class="info-box red">
+        <strong style="color:#fca5a5;font-size:13px;">DEFINISI:</strong>
+        <span> Akumulasi <strong>udara dalam rongga pleura</strong> (antara pleura visceralis dan parietalis) yang menyebabkan kolaps paru parsial atau total, dengan konsekuensi gangguan pertukaran gas dan hemodinamik.</span>
+      </div>
+
+      <div class="pneumo-grid">
+
+        <div class="pneumo-card">
+          <div class="pneumo-card-title" style="color:var(--accent-red);">
+            <span class="dot" style="background:var(--accent-red)"></span>JENIS PNEUMOTORAKS
+          </div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik" style="color:#fca5a5;">Spontan Primer</span><br><span class="iv">Tanpa penyakit paru dasar. Bleb/bulla subpleural apikal ruptur. Insidensi: ♂ muda, kurus, tinggi. Bisa terjadi saat istirahat.</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik" style="color:#fca5a5;">Spontan Sekunder</span><br><span class="iv">Komplikasi penyakit paru: PPOK, TB (kavitas), kistik fibrosis, asma berat, PCP (HIV/AIDS), LAM, kanker paru. Lebih berbahaya, mortalitas lebih tinggi.</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik" style="color:#fcd34d;">Traumatik</span><br><span class="iv">Trauma tumpul/tembus thoraks, fraktur iga, laserasi paru, ruptur bronkus.</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik" style="color:#fcd34d;">Iatrogenik</span><br><span class="iv">Pasca prosedur: insersi CVC subclavian, biopsi paru transtorasik, torakosentesis, ventilasi mekanik (barotrauma/volutrauma).</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik" style="color:#6ee7b7;">Katamenial</span><br><span class="iv">Wanita, rekuren saat menstruasi. Akibat endometriosis pleura/diafragma. Jarang, sering terdiagnosis terlambat.</span></div></div>
+        </div>
+
+        <div class="pneumo-card" style="border-color:rgba(239,68,68,0.5);">
+          <div class="pneumo-card-title" style="color:#f87171;">
+            <span class="dot" style="background:#ef4444;box-shadow:0 0 6px #ef4444;"></span>TENSION PNEUMOTORAKS ⚡
+          </div>
+          <div class="tension-alert">
+            Mekanisme <strong>katup satu arah (one-way valve)</strong> — udara masuk saat inspirasi, tidak bisa keluar saat ekspirasi. Tekanan rongga pleura ↑ progresif → mediastinum terdorong kontralateral → kompresi paru &amp; vena kava.
+          </div>
+          <div style="font-size:12px;color:#fcd34d;font-weight:700;margin-bottom:6px;font-family:'IBM Plex Mono',monospace;">TANDA KLINIS — "5D + Sianosis":</div>
+          <div class="item-row"><span class="arrow" style="color:#ef4444;">!</span><div><span class="ik">Dyspnea berat</span><br><span class="iv">Takipnea ekstrem, distress napas nyata</span></div></div>
+          <div class="item-row"><span class="arrow" style="color:#ef4444;">!</span><div><span class="ik">Deviasi trakea</span><br><span class="iv">Menjauhi sisi lesi (contralateral shift)</span></div></div>
+          <div class="item-row"><span class="arrow" style="color:#ef4444;">!</span><div><span class="ik">Distended JVP</span><br><span class="iv">Bendungan vena akibat ↑ tekanan intratoraks, kompresi vena kava</span></div></div>
+          <div class="item-row"><span class="arrow" style="color:#ef4444;">!</span><div><span class="ik">Diminished BS ipsilateral</span><br><span class="iv">Suara napas menghilang, perkusi hiperresonan</span></div></div>
+          <div class="item-row"><span class="arrow" style="color:#ef4444;">!</span><div><span class="ik">Drop BP + Takikardia</span><br><span class="iv">Syok obstruktif → sianosis → henti jantung (PEA)</span></div></div>
+          <div class="info-box red" style="margin-top:8px;font-size:12.5px;">
+            <strong>TATALAKSANA DARURAT:</strong><br>
+            1. <strong>Needle decompression</strong> → ICS 2, linea midklavikularis, jarum 14–16G<br>
+            2. Segera lanjut <strong>WSD (chest drain)</strong> → ICS 4–5, linea aksilaris anterior<br>
+            <em>⚠️ Jangan tunggu CXR jika klinis tension!</em>
+          </div>
+        </div>
+
+        <div class="pneumo-card">
+          <div class="pneumo-card-title" style="color:var(--accent-green);">
+            <span class="dot" style="background:var(--accent-green)"></span>TATALAKSANA &amp; PENGUKURAN
+          </div>
+          <div style="font-size:12px;color:#fcd34d;font-weight:700;margin-bottom:6px;font-family:'IBM Plex Mono',monospace;">UKURAN (BTS 2010 — CXR PA):</div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="badge badge-green">Kecil</span> <span class="iv">&lt;2 cm dari apex paru ke dome pleura</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="badge badge-amber">Besar</span> <span class="iv">≥2 cm dari apex paru ke dome pleura</span></div></div>
+          <div style="font-size:12px;color:#fcd34d;font-weight:700;margin:8px 0 6px;font-family:'IBM Plex Mono',monospace;">PILIHAN TERAPI:</div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Observasi + O₂ 100%</span><br><span class="iv">Kecil, stabil, spontan primer. O₂ mempercepat reabsorbsi udara (4× lebih cepat).</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Aspirasi jarum</span><br><span class="iv">ICS 2 MCL, syringe 50 cc. Pilihan pertama spontan primer simtomatis, usia &lt;45 th.</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">WSD (Chest drain)</span><br><span class="iv">Besar, sekunder, tension, bilateral, hemopneumotoraks, gagal aspirasi.</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Pleurodesis</span><br><span class="iv">Rekuren: talk/tetrasiklin via WSD atau VATS. Induksi fibrosis pleura permanen.</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Operasi (VATS/Torakotomi)</span><br><span class="iv">Rekuren ≥2×, gagal WSD &gt;5 hari, bilateral, profesi risiko (pilot, penyelam).</span></div></div>
+        </div>
+      </div>
+
+      <!-- Diagram visual -->
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--accent-amber);margin-bottom:4px;letter-spacing:0.5px;">
+          ▸ PERBANDINGAN VISUAL: Normal vs Simple Pneumotoraks vs Tension Pneumotoraks
+        </div>
+        <div style="font-size:11px;color:#64748b;font-family:'IBM Plex Mono',monospace;margin-bottom:12px;">
+          ⬛ Orientasi CXR standar: sisi KIRI gambar = paru KANAN pasien &nbsp;|&nbsp; sisi KANAN gambar = paru KIRI pasien
+        </div>
+
+        <!-- 3 panels side by side -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start;">
+
+          <!-- ===== PANEL 1: NORMAL ===== -->
+          <div style="background:#0a0e1a;border:1.5px solid #1e3a5f;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:#94a3b8;letter-spacing:1px;">NORMAL</div>
+            <svg width="260" height="270" viewBox="0 0 260 270">
+              <defs>
+                <marker id="mNorm" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6Z" fill="#475569"/>
+                </marker>
+              </defs>
+
+              <!-- CXR orientation labels -->
+              <text x="12" y="16" font-size="9" fill="#64748b" font-family="IBM Plex Mono,monospace" font-weight="700">R pasien</text>
+              <text x="248" y="16" font-size="9" fill="#64748b" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="end">L pasien</text>
+
+              <!-- Chest wall outline -->
+              <path d="M 20,20 L 20,240 Q 20,255 35,258 L 225,258 Q 240,255 240,240 L 240,20 Z"
+                    fill="none" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4,3"/>
+
+              <!-- Spine -->
+              <rect x="122" y="22" width="16" height="220" rx="3" fill="#1a2235" stroke="#334155" stroke-width="0.8"/>
+              <text x="130" y="240" font-size="8" fill="#475569" text-anchor="middle" font-family="IBM Plex Mono,monospace">spine</text>
+
+              <!-- Trachea centered -->
+              <rect x="122" y="22" width="16" height="50" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+              <text x="130" y="34" font-size="8" fill="#64748b" text-anchor="middle" font-family="IBM Plex Mono,monospace">trakea</text>
+
+              <!-- Carina -->
+              <path d="M 122,72 Q 106,80 96,90 M 138,72 Q 154,80 164,90" fill="none" stroke="#475569" stroke-width="1.2"/>
+
+              <!-- Heart (left/center) -->
+              <path d="M 108,110 Q 100,118 102,140 Q 104,158 118,165 Q 130,170 138,160 Q 148,148 146,128 Q 144,112 132,106 Q 120,102 108,110Z"
+                    fill="#1a1030" stroke="#6d28d9" stroke-width="1" opacity="0.7"/>
+              <text x="124" y="138" font-size="8" fill="#a78bfa" text-anchor="middle" font-family="IBM Plex Mono,monospace">jantung</text>
+
+              <!-- RIGHT lung (viewer's left = patient's right) — BLUE -->
+              <path d="M 28,55 Q 22,80 24,130 Q 26,175 48,188 Q 70,196 84,178 Q 92,160 90,130 Q 88,96 88,72 Q 84,52 64,44 Q 38,40 28,55Z"
+                    fill="#1a3050" stroke="#3b82f6" stroke-width="2"/>
+              <!-- Fissure H kanan -->
+              <line x1="42" y1="118" x2="90" y2="122" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+              <!-- Fissure oblique kanan -->
+              <line x1="30" y1="155" x2="90" y2="148" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+
+              <!-- LEFT lung (viewer's right = patient's left) — RED -->
+              <path d="M 232,58 Q 238,82 236,130 Q 234,172 214,184 Q 196,192 184,174 Q 178,156 178,128 Q 178,94 180,72 Q 184,54 202,46 Q 224,40 232,58Z"
+                    fill="#3a1515" stroke="#ef4444" stroke-width="2"/>
+              <!-- Fissure oblique kiri -->
+              <line x1="232" y1="140" x2="178" y2="148" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,3"/>
+
+              <!-- Diaphragm -->
+              <path d="M 22,228 Q 90,218 130,222 Q 170,218 238,228" fill="none" stroke="#334155" stroke-width="1.2"/>
+
+              <!-- Mediastinum line -->
+              <line x1="130" y1="70" x2="130" y2="218" stroke="#334155" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+              <!-- Lung labels -->
+              <text x="56" y="125" font-size="22" fill="#3b82f6" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" opacity="0.5">R</text>
+              <text x="205" y="125" font-size="22" fill="#ef4444" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" opacity="0.5">L</text>
+
+              <!-- R/L markers bottom -->
+              <rect x="22" y="255" width="40" height="13" rx="2" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.8"/>
+              <text x="42" y="265" font-size="9" fill="#93c5fd" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">KANAN</text>
+              <rect x="198" y="255" width="40" height="13" rx="2" fill="#3b1515" stroke="#ef4444" stroke-width="0.8"/>
+              <text x="218" y="265" font-size="9" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">KIRI</text>
+
+              <!-- Status label -->
+              <text x="130" y="253" font-size="9" fill="#64748b" text-anchor="middle" font-family="IBM Plex Mono,monospace">Mediastinum sentral</text>
+            </svg>
+            <div style="font-size:11px;color:#94a3b8;text-align:center;font-family:'IBM Plex Mono',monospace;">
+              Kedua paru mengembang penuh<br>Trakea di tengah
+            </div>
+          </div>
+
+          <!-- ===== PANEL 2: SIMPLE PNEUMOTHORAX (kiri pasien = viewer kanan) ===== -->
+          <div style="background:#0a0e1a;border:1.5px solid #f59e0b;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:#f59e0b;letter-spacing:1px;">SIMPLE PNEUMOTORAKS</div>
+            <div style="font-size:10px;color:#94a3b8;font-family:'IBM Plex Mono',monospace;">(Pneumotoraks sisi KIRI)</div>
+            <svg width="260" height="270" viewBox="0 0 260 270">
+              <defs>
+                <marker id="mSimp" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                  <path d="M0,0 L6,3 L0,6Z" fill="#06b6d4"/>
+                </marker>
+              </defs>
+
+              <!-- CXR orientation labels -->
+              <text x="12" y="16" font-size="9" fill="#64748b" font-family="IBM Plex Mono,monospace" font-weight="700">R pasien</text>
+              <text x="248" y="16" font-size="9" fill="#64748b" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="end">L pasien</text>
+
+              <!-- Chest wall -->
+              <path d="M 20,20 L 20,240 Q 20,255 35,258 L 225,258 Q 240,255 240,240 L 240,20 Z"
+                    fill="none" stroke="#1e3a5f" stroke-width="1" stroke-dasharray="4,3"/>
+
+              <!-- Spine -->
+              <rect x="122" y="22" width="16" height="220" rx="3" fill="#1a2235" stroke="#334155" stroke-width="0.8"/>
+
+              <!-- Trachea — NORMAL center -->
+              <rect x="122" y="22" width="16" height="50" rx="2" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+              <text x="130" y="34" font-size="8" fill="#64748b" text-anchor="middle" font-family="IBM Plex Mono,monospace">trakea</text>
+              <!-- Carina -->
+              <path d="M 122,72 Q 106,80 96,90 M 138,72 Q 154,80 164,90" fill="none" stroke="#475569" stroke-width="1.2"/>
+
+              <!-- Heart -->
+              <path d="M 108,110 Q 100,118 102,140 Q 104,158 118,165 Q 130,170 138,160 Q 148,148 146,128 Q 144,112 132,106 Q 120,102 108,110Z"
+                    fill="#1a1030" stroke="#6d28d9" stroke-width="1" opacity="0.7"/>
+
+              <!-- RIGHT lung (viewer left = patient right) — NORMAL, BLUE -->
+              <path d="M 28,55 Q 22,80 24,130 Q 26,175 48,188 Q 70,196 84,178 Q 92,160 90,130 Q 88,96 88,72 Q 84,52 64,44 Q 38,40 28,55Z"
+                    fill="#1a3050" stroke="#3b82f6" stroke-width="2"/>
+              <text x="56" y="125" font-size="22" fill="#3b82f6" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" opacity="0.5">R</text>
+
+              <!-- AIR SPACE kiri (viewer right) — pneumothorax sisi kiri pasien -->
+              <path d="M 240,56 Q 245,85 243,130 Q 241,172 222,184 Q 222,184 218,188 Q 210,190 204,185 Q 196,178 194,155 Q 192,128 192,100 Q 192,74 196,58 Q 200,46 212,42 Q 228,40 240,56Z"
+                    fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="220" y="100" font-size="9" fill="#67e8f9" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">UDARA</text>
+              <text x="220" y="112" font-size="9" fill="#67e8f9" text-anchor="middle" font-family="IBM Plex Mono,monospace">pleura</text>
+
+              <!-- LEFT lung COLLAPSED (viewer right) -->
+              <path d="M 194,62 Q 190,88 192,128 Q 193,158 204,168 Q 210,173 214,162 Q 218,148 216,118 Q 214,88 216,68 Q 218,56 212,52 Q 200,48 194,62Z"
+                    fill="#0f2a1a" stroke="#10b981" stroke-width="2"/>
+              <text x="205" y="120" font-size="12" fill="#6ee7b7" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">L↓</text>
+              <text x="205" y="135" font-size="9" fill="#6ee7b7" text-anchor="middle" font-family="IBM Plex Mono,monospace">kolaps</text>
+
+              <!-- visceral pleura line -->
+              <path d="M 194,62 Q 190,88 192,128 Q 193,158 204,168" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+              <!-- Diaphragm -->
+              <path d="M 22,228 Q 90,218 130,222 Q 170,218 238,228" fill="none" stroke="#334155" stroke-width="1.2"/>
+
+              <!-- Mediastinum line — still center -->
+              <line x1="130" y1="70" x2="130" y2="218" stroke="#334155" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+              <!-- R/L markers -->
+              <rect x="22" y="255" width="40" height="13" rx="2" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.8"/>
+              <text x="42" y="265" font-size="9" fill="#93c5fd" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">KANAN</text>
+              <rect x="198" y="255" width="40" height="13" rx="2" fill="#3b1515" stroke="#ef4444" stroke-width="0.8"/>
+              <text x="218" y="265" font-size="9" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">KIRI</text>
+
+              <!-- Visceral pleura label with arrow -->
+              <text x="130" y="250" font-size="9" fill="#64748b" text-anchor="middle" font-family="IBM Plex Mono,monospace">Trakea sentral · mediastinum normal</text>
+            </svg>
+            <div style="font-size:11px;color:#f59e0b;text-align:center;font-family:'IBM Plex Mono',monospace;">
+              Paru kiri kolaps · Air space lateral<br>Trakea &amp; mediastinum <strong>masih sentral</strong>
+            </div>
+          </div>
+
+          <!-- ===== PANEL 3: TENSION (kiri pasien kolaps, mediastinum shift kanan) ===== -->
+          <div style="background:#0a0e1a;border:2px solid #ef4444;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 0 16px rgba(239,68,68,0.25);">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:#ef4444;letter-spacing:1px;">TENSION PNEUMOTORAKS ⚡</div>
+            <div style="font-size:10px;color:#fca5a5;font-family:'IBM Plex Mono',monospace;">(Tension sisi KIRI → mediastinum shift KANAN)</div>
+            <svg width="260" height="270" viewBox="0 0 260 270">
+              <defs>
+                <marker id="mTensL" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7Z" fill="#ef4444"/>
+                </marker>
+                <marker id="mTensB" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7Z" fill="#ef4444"/>
+                </marker>
+              </defs>
+
+              <!-- CXR orientation labels -->
+              <text x="12" y="16" font-size="9" fill="#64748b" font-family="IBM Plex Mono,monospace" font-weight="700">R pasien</text>
+              <text x="248" y="16" font-size="9" fill="#64748b" font-family="IBM Plex Mono,monospace" font-weight="700" text-anchor="end">L pasien</text>
+
+              <!-- Chest wall -->
+              <path d="M 20,20 L 20,240 Q 20,255 35,258 L 225,258 Q 240,255 240,240 L 240,20 Z"
+                    fill="none" stroke="#3b1515" stroke-width="1" stroke-dasharray="4,3"/>
+
+              <!-- Spine -->
+              <rect x="122" y="22" width="16" height="220" rx="3" fill="#1a2235" stroke="#334155" stroke-width="0.8"/>
+
+              <!-- Trachea DEVIATED to right (viewer's left) — kanan pasien -->
+              <!-- Trachea lurus dari atas ke carina, geser ke kanan viewer (kanan pasien) -->
+              <rect x="96" y="22" width="16" height="48" rx="2" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="104" y="34" font-size="7.5" fill="#ef4444" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">trakea</text>
+              <!-- Deviation arrow pointing left (viewer left = patient right) -->
+              <path d="M 122,44 L 114,44" stroke="#ef4444" stroke-width="2" marker-end="url(#mTensL)"/>
+              <text x="145" y="40" font-size="8.5" fill="#ef4444" font-family="IBM Plex Mono,monospace" font-weight="700">← deviasi</text>
+              <!-- Carina shifted right -->
+              <path d="M 96,70 Q 78,78 68,90 M 112,70 Q 126,78 136,90" fill="none" stroke="#ef4444" stroke-width="1.2"/>
+
+              <!-- Heart SHIFTED to right (viewer left) -->
+              <path d="M 50,108 Q 40,118 42,142 Q 44,162 60,170 Q 76,176 86,162 Q 96,146 94,124 Q 92,108 78,102 Q 60,98 50,108Z"
+                    fill="#2a0a0a" stroke="#b91c1c" stroke-width="1.2" opacity="0.85"/>
+              <text x="70" y="138" font-size="8" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace">jantung</text>
+              <text x="70" y="148" font-size="8" fill="#ef4444" text-anchor="middle" font-family="IBM Plex Mono,monospace">terdorong</text>
+
+              <!-- MASSIVE AIR SPACE sisi kiri pasien (viewer RIGHT) -->
+              <path d="M 242,52 Q 248,86 246,134 Q 244,178 224,192 Q 210,198 200,190 Q 190,180 188,155 Q 185,120 186,86 Q 186,58 194,46 Q 206,38 224,42 Q 238,46 242,52Z"
+                    fill="rgba(6,182,212,0.25)" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="217" y="98" font-size="9" fill="#67e8f9" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">↑↑ UDARA</text>
+              <text x="217" y="110" font-size="9" fill="#67e8f9" text-anchor="middle" font-family="IBM Plex Mono,monospace">bertekanan</text>
+
+              <!-- LEFT lung FULLY COLLAPSED (viewer right) — tiny -->
+              <path d="M 187,64 Q 183,90 185,124 Q 186,152 193,162 Q 198,167 200,156 Q 202,140 200,112 Q 199,86 200,68 Q 200,56 196,52 Q 190,48 187,64Z"
+                    fill="#0f2a1a" stroke="#10b981" stroke-width="2"/>
+              <text x="194" y="115" font-size="11" fill="#6ee7b7" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">L↓↓</text>
+
+              <!-- RIGHT lung COMPRESSED by mediastinum shift -->
+              <path d="M 30,58 Q 22,86 24,132 Q 26,174 48,184 Q 60,190 72,180 Q 80,164 78,132 Q 76,100 78,76 Q 76,56 62,48 Q 40,42 30,58Z"
+                    fill="#2a0f0f" stroke="#ef4444" stroke-width="1.5" opacity="0.75"/>
+              <text x="52" y="122" font-size="12" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">R↓</text>
+              <text x="52" y="136" font-size="9" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace">tertekan</text>
+
+              <!-- Push arrows from left (air) pushing mediastinum rightward (viewer left) -->
+              <path d="M 185,120 L 160,120" stroke="#ef4444" stroke-width="2.5" marker-end="url(#mTensB)"/>
+              <path d="M 185,150 L 162,150" stroke="#ef4444" stroke-width="2" marker-end="url(#mTensB)"/>
+
+              <!-- Mediastinum line SHIFTED to viewer left (patient right) -->
+              <line x1="100" y1="68" x2="100" y2="218" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="5,3"/>
+              <text x="100" y="75" font-size="7.5" fill="#ef4444" text-anchor="middle" font-family="IBM Plex Mono,monospace">mediastinum shift</text>
+
+              <!-- Diaphragm — left side pushed down -->
+              <path d="M 22,228 Q 90,218 130,224 Q 160,226 190,232 Q 210,236 238,234" fill="none" stroke="#334155" stroke-width="1.2"/>
+              <!-- Left diaphragm flattened label -->
+              <text x="210" y="244" font-size="8" fill="#f59e0b" font-family="IBM Plex Mono,monospace">diafragma↓</text>
+
+              <!-- R/L markers -->
+              <rect x="22" y="255" width="40" height="13" rx="2" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.8"/>
+              <text x="42" y="265" font-size="9" fill="#93c5fd" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">KANAN</text>
+              <rect x="198" y="255" width="40" height="13" rx="2" fill="#3b1515" stroke="#ef4444" stroke-width="0.8"/>
+              <text x="218" y="265" font-size="9" fill="#fca5a5" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700">KIRI</text>
+            </svg>
+            <div style="font-size:11px;color:#ef4444;text-align:center;font-family:'IBM Plex Mono',monospace;">
+              Tekanan ↑↑ sisi kiri → mendorong mediastinum<br>Trakea &amp; jantung deviasi ke <strong>kanan</strong> · Diafragma kiri ↓
+            </div>
+          </div>
+
+        </div><!-- /3 panels -->
+
+        <!-- Legend row -->
+        <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--accent-amber);text-transform:uppercase;letter-spacing:1px;flex-shrink:0;">Keterangan:</div>
+          <div class="legend-row"><div class="legend-box" style="background:rgba(6,182,212,0.25);border:1.5px solid #06b6d4;"></div><span style="font-size:12px;">Ruang udara pleura (hiperlucent, avaskular)</span></div>
+          <div class="legend-row"><div class="legend-box" style="background:#0f2a1a;border:1.5px solid #10b981;"></div><span style="font-size:12px;">Paru kolaps</span></div>
+          <div class="legend-row"><div class="legend-box" style="background:#2a0f0f;border:1.5px solid #ef4444;"></div><span style="font-size:12px;">Paru kontralateral tertekan</span></div>
+          <div class="legend-row"><div style="width:24px;height:3px;background:#f59e0b;border-radius:2px;border-top:2px dashed #f59e0b;"></div><span style="font-size:12px;">Fissura paru</span></div>
+          <div class="legend-row"><div style="width:24px;height:2px;background:#ef4444;border-radius:2px;"></div><span style="font-size:12px;">Mediastinum / trakea</span></div>
+          <div style="margin-left:auto;">
+            <div class="info-box red" style="font-size:12px;padding:8px 12px;">
+              ⚠️ <strong>Tension = Diagnosis Klinis!</strong> Jangan tunggu CXR → Needle decomp langsung
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 4. YANG BERKAITAN ===== -->
+  <div class="card">
+    <div class="card-header" style="color:var(--accent-amber);">
+      <span class="dot" style="background:var(--accent-amber)"></span>
+      HAL-HAL YANG BERKAITAN DENGAN PNEUMOTORAKS
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:16px;">
+
+      <div class="kaitan-grid">
+
+        <div class="kaitan-card">
+          <div class="kaitan-title">🫀 Hemodinamik</div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Syok obstruktif</span><br><span class="iv">Kompresi vena kava superior/inferior → ↓ venous return → ↓ preload → ↓ cardiac output</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Pulsus paradoksus</span><br><span class="iv">Tekanan sistolik ↓ &gt;10 mmHg saat inspirasi; tanda tamponade / tension</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Takikardia kompensasi</span><br><span class="iv">Respons awal sebelum dekompensasi hemodinamik</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">PEA (Pulseless Electrical Activity)</span><br><span class="iv">End-stage tension pneumotoraks → henti jantung tanpa nadi</span></div></div>
+        </div>
+
+        <div class="kaitan-card">
+          <div class="kaitan-title">🩸 Hemopneumotoraks</div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Definisi</span><br><span class="iv">Kombinasi udara + darah dalam rongga pleura secara bersamaan</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Penyebab</span><br><span class="iv">Trauma thoraks, laserasi pembuluh interkostal, ruptur bulla disertai pembuluh darah</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Gambaran CXR</span><br><span class="iv">Opasitas bagian bawah + hiperlucent bagian atas; air-fluid level</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Tatalaksana</span><br><span class="iv">WSD ICS 4–5 AAL, transfusi jika perlu. Operasi jika output &gt;1500 mL awal atau &gt;200 mL/jam</span></div></div>
+        </div>
+
+        <div class="kaitan-card">
+          <div class="kaitan-title">🔬 Penyakit Paru Terkait</div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">PPOK / Emfisema</span><br><span class="iv">Ruptur bullae; risiko rekurensi tinggi; mortalitas lebih tinggi jika terjadi</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">TB Paru</span><br><span class="iv">Kavitas → fistula bronkopleura; sering disertai efusi pleura</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">LAM (Lymphangioleiomyomatosis)</span><br><span class="iv">Wanita usia reproduktif, berulang; kista paru difus bilateral</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Sindrom Marfan / EDS</span><br><span class="iv">Perawakan kurus-tinggi, bulla subpleura apikal, rekurensi tinggi</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">PCP (Pneumocystis jirovecii)</span><br><span class="iv">Pasien HIV/AIDS, bilateral, prognosis sangat buruk</span></div></div>
+        </div>
+
+        <div class="kaitan-card">
+          <div class="kaitan-title">🩺 Komplikasi &amp; Kondisi Lain</div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Fistula Bronkopleura</span><br><span class="iv">Koneksi persisten bronkus–rongga pleura; udara terus masuk → paru tidak bisa mengembang</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Pneumomediastinum</span><br><span class="iv">Udara meluas ke mediastinum &amp; jaringan subkutan (krepitasi teraba di leher/dada)</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Re-ekspansi Edema Paru</span><br><span class="iv">Kolaps lama → re-ekspansi terlalu cepat → edema paru unilateral (komplikasi WSD)</span></div></div>
+          <div class="item-row"><span class="arrow">▸</span><div><span class="ik">Rekurensi</span><br><span class="iv">Spontan primer: 25–50% dalam 5 th; Sekunder: 50–80%. Indikasi pleurodesis/VATS</span></div></div>
+        </div>
+      </div>
+
+      <!-- Tabel ringkasan -->
+      <div>
+        <h3 style="color:var(--accent-cyan);margin-bottom:10px;">RINGKASAN CEPAT — PERBEDAAN KLINIS ANTAR JENIS</h3>
+        <table class="lobus-table">
+          <thead>
+            <tr>
+              <th>Jenis</th>
+              <th>Pasien Khas</th>
+              <th>Onset</th>
+              <th>Gejala Dominan</th>
+              <th>Hemodinamik</th>
+              <th>Tatalaksana Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">Spontan Primer</span></td>
+              <td>♂ muda, kurus, tinggi, sehat</td>
+              <td>Tiba-tiba, sering saat istirahat</td>
+              <td>Nyeri pleuritik unilateral + dispnea</td>
+              <td>Stabil</td>
+              <td>Observasi / Aspirasi / WSD kecil</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Spontan Sekunder</span></td>
+              <td>Pasien PPOK, TB, asma berat, HIV</td>
+              <td>Tiba-tiba, sering saat eksaserbasi penyakit</td>
+              <td>Dispnea berat, hipoksemia lebih nyata</td>
+              <td>Sering tidak stabil</td>
+              <td>WSD, rawat inap, atasi penyakit dasar</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Traumatik</span></td>
+              <td>Pasca trauma thoraks (kecelakaan, dll)</td>
+              <td>Segera setelah trauma</td>
+              <td>Nyeri dada + sesak pasca trauma</td>
+              <td>Tergantung berat trauma</td>
+              <td>WSD, stabilisasi ABC, protokol ATLS</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-red">Tension ⚡</span></td>
+              <td>Trauma / ventilasi mekanik / semua jenis</td>
+              <td>Cepat progresif, memburuk drastis</td>
+              <td>Distress berat, deviasi trakea, JVP ↑</td>
+              <td style="color:#fca5a5;font-weight:700;">TIDAK STABIL → Syok obstruktif</td>
+              <td style="color:#fca5a5;font-weight:700;">Needle decomp SEGERA → WSD</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-cyan">Iatrogenik</span></td>
+              <td>Pasca prosedur medis (CVC, biopsi, dll)</td>
+              <td>Dalam jam pasca prosedur</td>
+              <td>Ringan–sedang, kadang asimtomatik</td>
+              <td>Umumnya stabil</td>
+              <td>Observasi / Aspirasi / WSD sesuai ukuran</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">Katamenial</span></td>
+              <td>Wanita, usia reproduktif</td>
+              <td>Rekuren, saat/pasca menstruasi</td>
+              <td>Dispnea + nyeri dada berulang tiap siklus</td>
+              <td>Stabil</td>
+              <td>Hormonal (supresi ovulasi) + pleurodesis/VATS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footnote">
+        📚 <strong>Referensi:</strong> BTS Guidelines for the Management of Spontaneous Pneumothorax (2010) · Harrison's Principles of Internal Medicine · Fishman's Pulmonology · Terminologia Anatomica (Federative International Programme on Anatomical Terminology)
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>ANATOMI PARU &amp; PNEUMOTORAKS | Stase Paru · IGD</span>
+  <span>BTS 2010 · Harrison's · Fishman's Pulmonology</span>
+  <span>Koas FK — 2025</span>
+</div>
+
+</body>
+</html>
